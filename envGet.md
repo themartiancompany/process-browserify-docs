@@ -24,17 +24,19 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
-# `env`
+# `envGet`
 
 On Node.js `process.env` is a variable, so given
-in a browser it's `window` evaluated at `process`
-module import time.
+in a browser it's `window`, it's convenient to
+be able to pass it an argument to retrieve
+the variable directly.
 
 ```javascript
-> _env =
-    process.env);
-> _env
-{"a_bash_variable": "variable_value" }
+> _env_get =
+    process.envGet;
+> _env_get(
+    _variable);
+'This is the content of variable "_variable".'
 ```
 
 This document is released under the terms of the
