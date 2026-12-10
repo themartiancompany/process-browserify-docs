@@ -22,8 +22,8 @@ browser environments.
 
 Here follows instead a series of
 documents describing the extra
-`process` functions for Node.js
-environments.
+`process` functions or variables
+for Node.js environments.
 
 - [`browser`](
     browser.md),
