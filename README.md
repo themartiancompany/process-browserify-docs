@@ -8,7 +8,13 @@ browser environments.
 - [`argv`](
     argv.md),
 - [`env`](
-    env.md).
+    env.md),
+- [`cwd`](
+    cwd.md),
+- [`chdir`](
+    chdir.md).
+- [`exit`](
+    exit.md).
 
 Here follows instead a series of
 documents describing the extra
