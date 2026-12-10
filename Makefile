@@ -89,6 +89,8 @@ build-gh-pages:
 
 	make \
 	  build-doc
+	ls \
+	  -lsh
 	git \
 	  init \
 	    "build" \
