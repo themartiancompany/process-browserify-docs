@@ -116,8 +116,20 @@ build-gh-pages:
 	true; \
 	cd \
 	  "build"; \
-	pandoc \
-	  --help
+	cp \
+	  "README.html" \
+	  "index.html"; \
+	rm \
+	  "$${PWD}/"*.md; \
+	git \
+	  add \
+	    *".html"; \
+	git \
+ 	  commit \
+	    -a \
+	    -S \
+	    -m \
+	    "Build HTML documentation."
 	# for _file in $(MAN_FILES); do \
 	#   cat \
 	#     "$${_file%.rst}" | \
@@ -138,7 +150,7 @@ build-gh-pages:
 	#   add \
 	#     *".html"; \
 	# git \
- 	#   commit \i
+ 	#   commit \
 	#     -a \
 	#     -S \
 	#     -m \
