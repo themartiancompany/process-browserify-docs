@@ -4,9 +4,11 @@
 #    release.yaml
 #
 #    ----------------------------------------------------------------------
-#    Copyright © 2024, 2025 Guilherme Janczak,
-#                           Robert Kirkman,
-#                           Pellegrino Prevete
+#    Copyright © 2024, 2025
+#                Guilherme Janczak,
+#                Robert Kirkman,
+#                2024, 2025, 2026
+#                Pellegrino Prevete
 #
 #    All rights reserved
 #    ----------------------------------------------------------------------
@@ -165,8 +167,10 @@ jobs:
         run: |
           echo \
             "${PWD}"
-          pandoc \
-            --help
+          make \
+            publish-gh-pages
+          # pandoc \
+          #   --help
           # mkdir \
           #   -p \
           #   "/home/user/lur"
