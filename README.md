@@ -12,15 +12,21 @@ browser environments.
 - [`cwd`](
     cwd.md),
 - [`chdir`](
-    chdir.md).
+    chdir.md),
 - [`exit`](
-    exit.md).
+    exit.md),
+- [`platform`](
+    platform.md),
+- [`stdout`](
+    stdout.md).
 
 Here follows instead a series of
 documents describing the extra
 `process` functions for Node.js
 environments.
 
+- [`browser`](
+    browser.md),
 - [`envGet`](
     envGet.md)
 
