@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: AGPL-3.0
+
+#
+#    release.yaml
+#
+#    ----------------------------------------------------------------------
+#    Copyright © 2024, 2025 Guilherme Janczak,
+#                           Robert Kirkman,
+#                           Pellegrino Prevete
+#
+#    All rights reserved
+#    ----------------------------------------------------------------------
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as published by
+#    the Free Software Foundation, either version 3 of the License, or
+#    (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+name:
+  release-build
+run-name:
+  Releases HTML documentation on Github pages.
+permissions:
+  contents:
+    write
+on:
+  release:
+    types:
+      [published]
+
+jobs:
+ gh_pages_release:
+    name:
+      Github pages release.
+    strategy:
+      matrix:
+        include:
+          - runner:
+              ubuntu-24.04
+            platform:
+              gnu
+            platform_target:
+              arch
+            architecture:
+              x86_64
+            container_architecture:
+              amd64
+    runs-on:
+      ${{ matrix.runner }}
+    # prepare writable volume prefix mount
+    # for actions/upload-artifact,
+    # based on the higher-profile workaround
+    # for 32-bit GNU/Linux containers explained here
+    # https://github.com/actions/upload-artifact/issues/616#issuecomment-2350667347
+    container:
+      image:
+        archlinux:base-devel
+      volumes: 
+        - /tmp/node20:/__e/node20
+    # approximate environment variables for actions
+    # that can't be forced to use entrypoint.sh
+    env:
+      # TERMUX_MAIN_PACKAGE_FORMAT:
+      #   debian
+      # ANDROID_ROOT:
+      #   /system
+      # ANDROID_DATA:
+      #   /data
+      PREFIX:
+        /usr
+      # HOME:
+      #   /data/data/com.termux/files/home
+      PATH:
+        /usr/bin
+      # TMPDIR:
+      #   /data/data/com.termux/files/usr/tmp
+      LANG:
+        en_US.UTF-8
+      TZ:
+        UTC
+    steps:
+      - name:
+          Upgrade Arch environment.
+        run: |
+          pacman \
+            -Syu \
+            --noconfirm
+      - name:
+          Installs NodeJS to force compatibility with actions/checkout and actions/upload-artifact.
+        run: |
+          pacman \
+            -S \
+            --noconfirm \
+              "nodejs-lts"
+          ln \
+            -sf \
+            "${PREFIX}/bin" \
+            "/__e/node20/bin"
+      - name:
+          Setups container.
+        run: |
+          pacman \
+            -S \
+            --noconfirm \
+            "git" \
+            "jq" \
+            "pandoc" \
+            "python" \
+            "python-docutils" \
+            "tree"
+      - uses:
+          actions/checkout@v4.2.2
+      - name:
+          Fixes executable bit for all binaries in "${PREFIX}/bin" for all users.
+        run: |
+          chmod \
+            -R \
+            "o+x" \
+            "${PREFIX}/bin"
+      - name:
+          Shows info.
+        run: |
+          printf \
+            "%s\n" \
+            "ID: '$(id)'." \
+            "Home: '${HOME}'." \
+            "Current directory: '${PWD}'." \
+            "Contents of the directory '${PWD}':"
+          ls \
+            "${PWD}"
+          tree \
+            -L \
+              2 \
+            "/"
+      - name:
+          Setups an user. This is something which exists on the Ur for a reason.
+        run: |
+          mkdir \
+            -p \
+            "/home/user/lur"
+          useradd \
+            user
+          chmod \
+            700 \
+            "/home/user"
+          chown \
+            -R \
+            "user:user" \
+            "/home/user"
+          chown \
+            -R \
+            "user:user" \
+            "${PWD}"
+      - name:
+          Test pandoc.
+        run: |
+          echo \
+            "${PWD}"
+          pandoc \
+            --help
+          # mkdir \
+          #   -p \
+          #   "/home/user/lur"
+      - name:
+          version
+        run: |
+          echo \
+            "::set-output name=version::$( \
+            _evmfs="false" \
+            recipe-get \
+              "PKGBUILD" \
+              "pkgver")-$( \
+            _evmfs="false" \
+            recipe-get \
+              "PKGBUILD" \
+              "pkgrel")"
+        id:
+          version
+      # - name:
+      #     Upload Arch package.
+      #   uses:
+      #     actions/upload-release-asset@v1
+      #   env:
+      #     GITHUB_TOKEN:
+      #       ${{ secrets.GITHUB_TOKEN }}
+      #   with:
+      #     upload_url:
+      #       ${{ github.event.release.upload_url }}
+      #       # ${{ steps.create_release.outputs.upload_url }}
+      #     asset_path:
+      #       "node-gtk-${{ steps.version.outputs.version }}-any.pkg.tar.xz"
+      #     asset_name:
+      #       "dogeos-gnu-node-gtk-${{ steps.version.outputs.version }}-any.pkg.tar.xz"
+      #     asset_content_type:
+      #       application/gzip
+
+ # github.event.release.upload_url 
