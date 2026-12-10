@@ -60,34 +60,30 @@ build-doc:
 	mkdir \
 	  -p \
 	  "build"
-	pandoc \
-	  --help
 	# sed \
 	#   "s/insert.version.here/$(_VERSION)/g" \
 	#   "variables.rst" > \
 	#   "build/variables.rst"; \
         # _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
 	# _GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
-	# cp \
-	#   $(MAN_FILES) \
-	#   "index.rst" \
-	#   "index.variables.rst" \
-	#   "build"; \
 	# if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	#   sed \
 	#     "s|insert.domain.here|$${_GH_DOMAIN}|g" \
 	#     -i \
 	#     "build/index.variables.rst"; \
-	# fi; \
-	# cd \
-	#   build; \
-	# echo \
-	#   "$${PWD}"; \
-	# for _file in $(MAN_FILES); do \
-	#   rst2man \
-	#     "$${PWD}/$${_file}" \
-	#     "$${PWD}/$${_file%.rst}"; \
-	# done
+	# fi
+	cp \
+	  $(DOCS_FILES) \
+	  "build"; \
+	cd \
+	  build; \
+	for _file in $(MAN_FILES); do \
+	  pandoc \
+	    -s \
+	      "$${PWD}/$${_file}" \
+	     -o \
+	    "$${PWD}/$${_file%.md}.html"; \
+	done
 
 build-gh-pages:
 
