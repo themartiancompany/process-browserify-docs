@@ -24,9 +24,27 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+<
+
 ---
 title: "Process Browserify documentation"
 lang: en
+header-includes:
+  - |
+  ```{=html}
+  <meta
+    property="og:title"
+    content="Process Browserify documentation"
+  />
+  <meta
+    property="og:description"
+    content="The 'process-browserify' module documentation."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/process-browserify-docs"
+  />
+  ```
 ---
 
 # Process Browserify documentation
