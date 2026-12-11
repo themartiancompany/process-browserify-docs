@@ -144,7 +144,8 @@ build-gh-pages:
 	    -a \
 	    -S \
 	    -m \
-	    "Build HTML documentation."
+	    "Build HTML documentation." || \
+	true
 	# for _file in $(MAN_FILES); do \
 	#   cat \
 	#     "$${_file%.rst}" | \
