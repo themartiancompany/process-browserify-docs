@@ -24,9 +24,10 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
-<title>
-  process-browserify.argv
-</title>
+---
+title: "process-browserify.argv"
+lang: en
+---
 
 # `argv`
 
