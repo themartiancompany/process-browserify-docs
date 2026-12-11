@@ -83,7 +83,7 @@ build-doc:
 	    "Processing $${_file}" \
 	  ); \
           echo \
-	    "${_msg[*]}"; \
+	    "$${_msg[*]}"; \
 	  pandoc \
 	    --verbose \
 	    -s \
