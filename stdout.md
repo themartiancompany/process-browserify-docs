@@ -24,6 +24,10 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+<title>
+  process-browserify.stdout
+</title>
+
 # `stdout`
 
 I've set the `stream-browserify` module

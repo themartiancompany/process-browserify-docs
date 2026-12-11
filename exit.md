@@ -24,6 +24,10 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+<title>
+  process-browserify.exit
+</title>
+
 # `exit`
 
 On Node, calling `process.exit` exits node with a code

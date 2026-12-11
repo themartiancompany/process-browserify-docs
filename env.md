@@ -24,6 +24,10 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+<title>
+  process-browserify.env
+</title>
+
 # `env`
 
 On Node.js `process.env` is a variable, so given
