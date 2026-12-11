@@ -24,6 +24,10 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+<title>
+  process-browserify.argv
+</title>
+
 # `argv`
 
 The `process.argv` array is obtained from
