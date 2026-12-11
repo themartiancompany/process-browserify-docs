@@ -77,8 +77,9 @@ build-doc:
 	  "build"; \
 	cd \
 	  build; \
-	for _file in $(MAN_FILES); do \
+	for _file in $(DOCS_FILES); do \
 	  pandoc \
+	    --verbose \
 	    -s \
 	      "$${PWD}/$${_file}" \
 	     -o \
@@ -91,49 +92,49 @@ build-gh-pages:
 	  build-doc
 	ls \
 	  -lsh
-	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
-	git \
-	  clone \
-	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-docs" \
-	    --branch \
-	      "gh-pages" \
-	    "build" || \
-	true; \
-	git \
-	  -C \
-	    "build" \
-	  remote \
-	    add \
-	      "origin" \
-	      "github:$(_GITHUB_NS)/$(_PROJECT)-docs" || \
-	true; \
-	git \
-	  -C \
-	    "build" \
-	  pull \
-	    "origin" \
-	      "gh-pages" || \
-	true; \
-	cd \
-	  "build"; \
-	cp \
-	  "README.html" \
-	  "index.html"; \
-	rm \
-	  "$${PWD}/"*.md; \
-	git \
-	  add \
-	    *".html"; \
-	git \
- 	  commit \
-	    -a \
-	    -S \
-	    -m \
-	    "Build HTML documentation."
+	# git \
+	#   init \
+	#     "build" \
+	#     --initial-branch \
+	#       "gh-pages" || \
+	# git \
+	#   clone \
+	#     "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-docs" \
+	#     --branch \
+	#       "gh-pages" \
+	#     "build" || \
+	# true; \
+	# git \
+	#   -C \
+	#     "build" \
+	#   remote \
+	#     add \
+	#       "origin" \
+	#       "github:$(_GITHUB_NS)/$(_PROJECT)-docs" || \
+	# true; \
+	# git \
+	#   -C \
+	#     "build" \
+	#   pull \
+	#     "origin" \
+	#       "gh-pages" || \
+	# true; \
+	# cd \
+	#   "build"; \
+	# cp \
+	#   "README.html" \
+	#   "index.html"; \
+	# rm \
+	#   "$${PWD}/"*.md; \
+	# git \
+	#   add \
+	#     *".html"; \
+	# git \
+ 	#   commit \
+	#     -a \
+	#     -S \
+	#     -m \
+	#     "Build HTML documentation."
 	# for _file in $(MAN_FILES); do \
 	#   cat \
 	#     "$${_file%.rst}" | \
@@ -191,13 +192,13 @@ publish-gh-pages:
 
 	make \
 	  "build-gh-pages"; \
-	cd \
-	  "build"; \
-	git \
-	  push \
-	    "origin" \
-	    "gh-pages" \
-	    --force
+	# cd \
+	#   "build"; \
+	# git \
+	#   push \
+	#     "origin" \
+	#     "gh-pages" \
+	#     --force
 
 uninstall: uninstall-man
 
