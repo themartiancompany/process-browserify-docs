@@ -79,8 +79,8 @@ build-doc:
 	cd \
 	  build; \
 	for _file in $(DOCS_FILES); do \
-	  _msg=(
-	    "Processing $${_file}"
+	  _msg=( \
+	    "Processing $${_file}" \
 	  ); \
           echo \
 	    "${_msg[*]}"; \
