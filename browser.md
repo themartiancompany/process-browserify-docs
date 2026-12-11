@@ -24,6 +24,10 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+<title>
+  process-browserify.browser
+</title>
+
 # `browser`
 
 Similarly as another module I had found but did not
