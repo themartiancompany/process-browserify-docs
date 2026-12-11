@@ -87,7 +87,7 @@ build-doc:
 	  sed \
 	    "s/.md)/.html)/g" \
 	    -i \
-	    "$${PDW}/$${_file}"; \
+	    "$${PWD}/$${_file}"; \
 	  pandoc \
 	    --verbose \
 	    -s \
